@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Git cheat sheet</title>
   <meta name="description" content="A visual guide to repositories, clones, branches, commits, push and pull, diffs, merges, rebases, conflicts, pull requests, and issues.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231c1612'/%3E%3Ccircle cx='10' cy='16' r='3.2' fill='%23f6f1e7'/%3E%3Ccircle cx='22' cy='16' r='3.2' fill='%23e07a45'/%3E%3Cpath d='M13 16h6' stroke='%23f6f1e7' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1324'/%3E%3Ccircle cx='10' cy='16' r='3.2' fill='%23eef7f5'/%3E%3Ccircle cx='22' cy='16' r='3.2' fill='%230d7a6f'/%3E%3Cpath d='M13 16h6' stroke='%23eef7f5' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,660;1,9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600;700&family=Syne:wght@650;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=20261129">
   <script>document.documentElement.classList.add("is-booting");</script>
 </head>
 <body>
@@ -32,26 +32,26 @@
         <div class="hero-art" aria-hidden="true">
           <svg viewBox="0 0 520 280">
             <text class="muted t-sm strong" x="36" y="42">main</text>
-            <path data-anim="line" d="M48 150 H300" fill="none" stroke="#1c1612" stroke-width="2.5" stroke-linecap="round"/>
-            <path data-anim="branch" d="M174 150 C174 150 190 70 250 70 H400" fill="none" stroke="#1e4e96" stroke-width="2.5" stroke-linecap="round"/>
+            <path data-anim="line" d="M48 150 H300" fill="none" stroke="#0b1324" stroke-width="2.5" stroke-linecap="round"/>
+            <path data-anim="branch" d="M174 150 C174 150 190 70 250 70 H400" fill="none" stroke="#1a4f9c" stroke-width="2.5" stroke-linecap="round"/>
             <g data-anim="commit">
-              <circle cx="48" cy="150" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+              <circle cx="48" cy="150" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
               <text x="48" y="150" text-anchor="middle" dominant-baseline="central" class="strong">A</text>
             </g>
             <g data-anim="commit">
-              <circle cx="174" cy="150" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+              <circle cx="174" cy="150" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
               <text x="174" y="150" text-anchor="middle" dominant-baseline="central" class="strong">B</text>
             </g>
             <g data-anim="commit">
-              <circle cx="300" cy="150" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+              <circle cx="300" cy="150" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
               <text x="300" y="150" text-anchor="middle" dominant-baseline="central" class="strong">C</text>
             </g>
             <g data-anim="feature">
-              <circle cx="250" cy="70" r="16" fill="#e7eef8" stroke="#1e4e96" stroke-width="2.5"/>
+              <circle cx="250" cy="70" r="16" fill="#e3ecf8" stroke="#1a4f9c" stroke-width="2.5"/>
               <text x="250" y="70" text-anchor="middle" dominant-baseline="central" class="strong blue">D</text>
             </g>
             <g data-anim="feature">
-              <circle cx="400" cy="70" r="16" fill="#e7eef8" stroke="#1e4e96" stroke-width="2.5"/>
+              <circle cx="400" cy="70" r="16" fill="#e3ecf8" stroke="#1a4f9c" stroke-width="2.5"/>
               <text x="400" y="70" text-anchor="middle" dominant-baseline="central" class="strong blue">E</text>
             </g>
             <text class="blue t-sm strong" x="424" y="75">feature</text>
@@ -126,27 +126,27 @@
           <div class="stage-canvas">
             <svg viewBox="0 0 680 360" role="img" aria-labelledby="repository-vis">
               <title id="repository-vis">A project folder gains files, a .git stamp, and a remote named origin.</title>
-              <path d="M48 108 H150 L172 132 H300 a16 16 0 0 1 16 16 V268 a16 16 0 0 1 -16 16 H48 a16 16 0 0 1 -16 -16 V124 a16 16 0 0 1 16 -16 Z" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+              <path d="M48 108 H150 L172 132 H300 a16 16 0 0 1 16 16 V268 a16 16 0 0 1 -16 16 H48 a16 16 0 0 1 -16 -16 V124 a16 16 0 0 1 16 -16 Z" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
               <text class="strong" x="70" y="162">project</text>
               <g data-anim="file">
-                <rect x="70" y="180" width="200" height="28" rx="6" fill="#f4efe6" stroke="#1c1612" stroke-width="1.5"/>
+                <rect x="70" y="180" width="200" height="28" rx="6" fill="#e8eef5" stroke="#0b1324" stroke-width="1.5"/>
                 <text class="mono" x="82" y="199">README.md</text>
               </g>
               <g data-anim="file">
-                <rect x="70" y="216" width="200" height="28" rx="6" fill="#f4efe6" stroke="#1c1612" stroke-width="1.5"/>
+                <rect x="70" y="216" width="200" height="28" rx="6" fill="#e8eef5" stroke="#0b1324" stroke-width="1.5"/>
                 <text class="mono" x="82" y="235">index.html</text>
               </g>
               <g data-anim="file">
-                <rect x="70" y="252" width="200" height="28" rx="6" fill="#f4efe6" stroke="#1c1612" stroke-width="1.5"/>
+                <rect x="70" y="252" width="200" height="28" rx="6" fill="#e8eef5" stroke="#0b1324" stroke-width="1.5"/>
                 <text class="mono" x="82" y="271">styles.css</text>
               </g>
               <g data-anim="badge">
-                <rect x="248" y="78" width="78" height="32" rx="16" fill="#1c1612"/>
+                <rect x="248" y="78" width="78" height="32" rx="16" fill="#0b1324"/>
                 <text class="cream mono strong" x="264" y="99">.git</text>
               </g>
-              <path data-anim="link" d="M316 168 C370 168 390 120 430 120" fill="none" stroke="#d4531b" stroke-width="2.5" stroke-linecap="round"/>
+              <path data-anim="link" d="M316 168 C370 168 390 120 430 120" fill="none" stroke="#0d7a6f" stroke-width="2.5" stroke-linecap="round"/>
               <g data-anim="remote">
-                <rect x="430" y="78" width="210" height="132" rx="16" fill="#fffdf9" stroke="#d4531b" stroke-width="2.5"/>
+                <rect x="430" y="78" width="210" height="132" rx="16" fill="#f8fbfd" stroke="#0d7a6f" stroke-width="2.5"/>
                 <text class="t-xs strong orange" x="448" y="104">REMOTE</text>
                 <text class="strong t-lg" x="448" y="132">origin</text>
                 <text class="mono t-sm muted" x="448" y="160">github.com/you/project</text>
@@ -190,43 +190,43 @@
           <div class="stage-canvas">
             <svg viewBox="0 0 680 360" role="img" aria-labelledby="clone-vis">
               <title id="clone-vis">Files copy from a GitHub repository into a laptop.</title>
-              <rect x="36" y="48" width="250" height="250" rx="16" fill="#fffdf9" stroke="#d4531b" stroke-width="2.5"/>
+              <rect x="36" y="48" width="250" height="250" rx="16" fill="#f8fbfd" stroke="#0d7a6f" stroke-width="2.5"/>
               <text class="t-xs strong orange" x="54" y="76">ORIGIN</text>
               <text class="strong" x="54" y="100">github.com/you/app</text>
               <g>
-                <rect x="54" y="124" width="200" height="32" rx="6" fill="#f4efe6" stroke="#1c1612" stroke-width="1.5"/>
+                <rect x="54" y="124" width="200" height="32" rx="6" fill="#e8eef5" stroke="#0b1324" stroke-width="1.5"/>
                 <text class="mono" x="66" y="145">app.js</text>
               </g>
               <g>
-                <rect x="54" y="166" width="200" height="32" rx="6" fill="#f4efe6" stroke="#1c1612" stroke-width="1.5"/>
+                <rect x="54" y="166" width="200" height="32" rx="6" fill="#e8eef5" stroke="#0b1324" stroke-width="1.5"/>
                 <text class="mono" x="66" y="187">index.html</text>
               </g>
               <g>
-                <rect x="54" y="208" width="200" height="32" rx="6" fill="#f4efe6" stroke="#1c1612" stroke-width="1.5"/>
+                <rect x="54" y="208" width="200" height="32" rx="6" fill="#e8eef5" stroke="#0b1324" stroke-width="1.5"/>
                 <text class="mono" x="66" y="229">history</text>
               </g>
               <g data-anim="copy">
-                <rect x="54" y="124" width="200" height="32" rx="6" fill="#fffdf9" stroke="#1c1612" stroke-width="1.5"/>
+                <rect x="54" y="124" width="200" height="32" rx="6" fill="#f8fbfd" stroke="#0b1324" stroke-width="1.5"/>
                 <text class="mono" x="66" y="145">app.js</text>
               </g>
               <g data-anim="copy">
-                <rect x="54" y="166" width="200" height="32" rx="6" fill="#fffdf9" stroke="#1c1612" stroke-width="1.5"/>
+                <rect x="54" y="166" width="200" height="32" rx="6" fill="#f8fbfd" stroke="#0b1324" stroke-width="1.5"/>
                 <text class="mono" x="66" y="187">index.html</text>
               </g>
               <g data-anim="copy">
-                <rect x="54" y="208" width="200" height="32" rx="6" fill="#fffdf9" stroke="#1c1612" stroke-width="1.5"/>
+                <rect x="54" y="208" width="200" height="32" rx="6" fill="#f8fbfd" stroke="#0b1324" stroke-width="1.5"/>
                 <text class="mono" x="66" y="229">history</text>
               </g>
-              <path data-anim="arrow" d="M300 180 H392" fill="none" stroke="#1c1612" stroke-width="2.5" stroke-linecap="round" marker-end="url(#clone-head)"/>
-              <rect x="404" y="70" width="236" height="180" rx="12" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
-              <rect x="392" y="258" width="260" height="14" rx="4" fill="#1c1612"/>
+              <path data-anim="arrow" d="M300 180 H392" fill="none" stroke="#0b1324" stroke-width="2.5" stroke-linecap="round" marker-end="url(#clone-head)"/>
+              <rect x="404" y="70" width="236" height="180" rx="12" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
+              <rect x="392" y="258" width="260" height="14" rx="4" fill="#0b1324"/>
               <text class="t-xs strong" x="422" y="96">YOUR MACHINE</text>
-              <rect x="422" y="124" width="200" height="32" rx="6" fill="none" stroke="#cfc4b4" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <rect x="422" y="166" width="200" height="32" rx="6" fill="none" stroke="#cfc4b4" stroke-width="1.5" stroke-dasharray="5 4"/>
-              <rect x="422" y="208" width="200" height="32" rx="6" fill="none" stroke="#cfc4b4" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <rect x="422" y="124" width="200" height="32" rx="6" fill="none" stroke="#b7c4d2" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <rect x="422" y="166" width="200" height="32" rx="6" fill="none" stroke="#b7c4d2" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <rect x="422" y="208" width="200" height="32" rx="6" fill="none" stroke="#b7c4d2" stroke-width="1.5" stroke-dasharray="5 4"/>
               <defs>
                 <marker id="clone-head" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-                  <path d="M0 0 L8 4 L0 8 Z" fill="#1c1612"/>
+                  <path d="M0 0 L8 4 L0 8 Z" fill="#0b1324"/>
                 </marker>
               </defs>
             </svg>
@@ -268,26 +268,26 @@
             <svg viewBox="0 0 680 360" role="img" aria-labelledby="branch-vis">
               <title id="branch-vis">A feature branch splits away from main and gains its own commits.</title>
               <text class="t-sm strong" x="48" y="250">main</text>
-              <path data-anim="mainLine" d="M110 220 H470" fill="none" stroke="#1c1612" stroke-width="2.5" stroke-linecap="round"/>
-              <path data-anim="branchLine" d="M230 220 C230 220 250 110 330 110 H530" fill="none" stroke="#1e4e96" stroke-width="2.5" stroke-linecap="round"/>
+              <path data-anim="mainLine" d="M110 220 H470" fill="none" stroke="#0b1324" stroke-width="2.5" stroke-linecap="round"/>
+              <path data-anim="branchLine" d="M230 220 C230 220 250 110 330 110 H530" fill="none" stroke="#1a4f9c" stroke-width="2.5" stroke-linecap="round"/>
               <g>
-                <circle cx="110" cy="220" r="18" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="110" cy="220" r="18" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="110" y="220" text-anchor="middle" dominant-baseline="central" class="strong">A</text>
               </g>
               <g data-anim="later">
-                <circle cx="230" cy="220" r="18" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="230" cy="220" r="18" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="230" y="220" text-anchor="middle" dominant-baseline="central" class="strong">B</text>
               </g>
               <g data-anim="later">
-                <circle cx="470" cy="220" r="18" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="470" cy="220" r="18" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="470" y="220" text-anchor="middle" dominant-baseline="central" class="strong">C</text>
               </g>
               <g data-anim="feature">
-                <circle cx="330" cy="110" r="18" fill="#e7eef8" stroke="#1e4e96" stroke-width="2.5"/>
+                <circle cx="330" cy="110" r="18" fill="#e3ecf8" stroke="#1a4f9c" stroke-width="2.5"/>
                 <text x="330" y="110" text-anchor="middle" dominant-baseline="central" class="strong blue">D</text>
               </g>
               <g data-anim="feature">
-                <circle cx="530" cy="110" r="18" fill="#e7eef8" stroke="#1e4e96" stroke-width="2.5"/>
+                <circle cx="530" cy="110" r="18" fill="#e3ecf8" stroke="#1a4f9c" stroke-width="2.5"/>
                 <text x="530" y="110" text-anchor="middle" dominant-baseline="central" class="strong blue">E</text>
               </g>
               <text data-anim="branchLabel" class="blue strong" x="548" y="116">feature</text>
@@ -329,24 +329,24 @@
           <div class="stage-canvas">
             <svg viewBox="0 0 680 360" role="img" aria-labelledby="commit-vis">
               <title id="commit-vis">An edited line is staged and then sealed into a commit with a message.</title>
-              <rect x="36" y="48" width="300" height="230" rx="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+              <rect x="36" y="48" width="300" height="230" rx="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
               <text class="t-xs strong muted" x="54" y="76">styles.css</text>
               <text class="mono muted" x="54" y="118">.button {</text>
               <text data-anim="oldLine" class="mono" x="54" y="156">  color: #333;</text>
-              <text data-anim="newLine" class="mono orange" x="54" y="156">  color: #d4531b;</text>
+              <text data-anim="newLine" class="mono orange" x="54" y="156">  color: #0d7a6f;</text>
               <text class="mono muted" x="54" y="194">}</text>
               <g data-anim="staged">
-                <rect x="54" y="230" width="92" height="26" rx="13" fill="#1c1612"/>
+                <rect x="54" y="230" width="92" height="26" rx="13" fill="#0b1324"/>
                 <text class="cream t-xs strong" x="70" y="248">staged</text>
               </g>
               <g data-anim="seal">
-                <circle cx="470" cy="130" r="46" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
-                <circle cx="470" cy="130" r="34" fill="none" stroke="#d4531b" stroke-width="2"/>
+                <circle cx="470" cy="130" r="46" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
+                <circle cx="470" cy="130" r="34" fill="none" stroke="#0d7a6f" stroke-width="2"/>
                 <text class="t-xs strong" x="470" y="126" text-anchor="middle">a1b2c3</text>
                 <text class="t-xs muted" x="470" y="146" text-anchor="middle">snapshot</text>
               </g>
               <g data-anim="message">
-                <rect x="390" y="196" width="230" height="72" rx="12" fill="#fffdf9" stroke="#1c1612" stroke-width="2"/>
+                <rect x="390" y="196" width="230" height="72" rx="12" fill="#f8fbfd" stroke="#0b1324" stroke-width="2"/>
                 <text class="t-xs strong muted" x="406" y="220">MESSAGE</text>
                 <text class="strong" x="406" y="246">Use the brand color</text>
               </g>
@@ -388,50 +388,50 @@
           <div class="stage-canvas">
             <svg viewBox="0 0 680 400" role="img" aria-labelledby="sync-vis">
               <title id="sync-vis">A local commit travels to the remote, then a teammate’s commit travels back.</title>
-              <rect x="24" y="28" width="280" height="340" rx="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+              <rect x="24" y="28" width="280" height="340" rx="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
               <text class="t-xs strong" x="44" y="58">YOUR MACHINE</text>
-              <rect x="376" y="28" width="280" height="340" rx="16" fill="#fffdf9" stroke="#d4531b" stroke-width="2.5"/>
+              <rect x="376" y="28" width="280" height="340" rx="16" fill="#f8fbfd" stroke="#0d7a6f" stroke-width="2.5"/>
               <text class="t-xs strong orange" x="396" y="58">ORIGIN</text>
               <g>
-                <circle cx="64" cy="110" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="64" cy="110" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="64" y="110" text-anchor="middle" dominant-baseline="central" class="strong">A</text>
                 <text x="96" y="115" class="strong">Commit A</text>
               </g>
               <g>
-                <circle cx="64" cy="178" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="64" cy="178" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="64" y="178" text-anchor="middle" dominant-baseline="central" class="strong">B</text>
                 <text x="96" y="183" class="strong">Commit B</text>
               </g>
               <g>
-                <circle cx="64" cy="246" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="64" cy="246" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="64" y="246" text-anchor="middle" dominant-baseline="central" class="strong">C</text>
                 <text x="96" y="251" class="strong">Commit C</text>
               </g>
-              <circle cx="64" cy="314" r="16" fill="none" stroke="#cfc4b4" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="64" cy="314" r="16" fill="none" stroke="#b7c4d2" stroke-width="1.5" stroke-dasharray="4 3"/>
               <text data-label="wait" class="muted" x="96" y="319">waiting</text>
               <g>
-                <circle cx="416" cy="110" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="416" cy="110" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="416" y="110" text-anchor="middle" dominant-baseline="central" class="strong">A</text>
                 <text x="448" y="115" class="strong">Commit A</text>
               </g>
               <g>
-                <circle cx="416" cy="178" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="416" cy="178" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="416" y="178" text-anchor="middle" dominant-baseline="central" class="strong">B</text>
                 <text x="448" y="183" class="strong">Commit B</text>
               </g>
-              <circle cx="416" cy="246" r="16" fill="none" stroke="#cfc4b4" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="416" cy="246" r="16" fill="none" stroke="#b7c4d2" stroke-width="1.5" stroke-dasharray="4 3"/>
               <text data-label="slot" class="muted" x="448" y="251">not yet</text>
               <g data-anim="packet">
-                <circle cx="64" cy="246" r="16" fill="#1c1612"/>
+                <circle cx="64" cy="246" r="16" fill="#0b1324"/>
                 <text class="cream strong" x="64" y="246" text-anchor="middle" dominant-baseline="central">C</text>
               </g>
               <g data-anim="teammate">
-                <circle cx="416" cy="314" r="16" fill="#1e4e96"/>
+                <circle cx="416" cy="314" r="16" fill="#1a4f9c"/>
                 <text class="cream strong" x="416" y="314" text-anchor="middle" dominant-baseline="central">D</text>
                 <text class="blue strong" x="448" y="319">from a teammate</text>
               </g>
               <g data-anim="pulled">
-                <circle cx="416" cy="314" r="16" fill="#1e4e96"/>
+                <circle cx="416" cy="314" r="16" fill="#1a4f9c"/>
                 <text class="cream strong" x="416" y="314" text-anchor="middle" dominant-baseline="central">D</text>
               </g>
             </svg>
@@ -471,19 +471,19 @@
           <div class="stage-canvas">
             <svg viewBox="0 0 680 360" role="img" aria-labelledby="diff-vis">
               <title id="diff-vis">A removed line highlights on main and an added line highlights on feature.</title>
-              <rect x="28" y="40" width="300" height="270" rx="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+              <rect x="28" y="40" width="300" height="270" rx="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
               <text class="t-xs strong" x="46" y="68">main</text>
               <text class="mono muted" x="46" y="112">function greet() {</text>
               <text class="mono muted" x="46" y="148">  const name = "Ada";</text>
-              <rect data-anim="removed" x="40" y="176" width="276" height="36" rx="6" fill="#fde8e6"/>
+              <rect data-anim="removed" x="40" y="176" width="276" height="36" rx="6" fill="#fce8e6"/>
               <text class="mono" x="46" y="200">  return "Hi";</text>
               <text data-anim="minus" class="red strong" x="286" y="200">−</text>
               <text class="mono muted" x="46" y="248">}</text>
-              <rect x="352" y="40" width="300" height="270" rx="16" fill="#fffdf9" stroke="#1e4e96" stroke-width="2.5"/>
+              <rect x="352" y="40" width="300" height="270" rx="16" fill="#f8fbfd" stroke="#1a4f9c" stroke-width="2.5"/>
               <text class="t-xs strong blue" x="370" y="68">feature</text>
               <text class="mono muted" x="370" y="112">function greet() {</text>
               <text class="mono muted" x="370" y="148">  const name = "Ada";</text>
-              <rect data-anim="added" x="364" y="176" width="276" height="36" rx="6" fill="#e5f6ec"/>
+              <rect data-anim="added" x="364" y="176" width="276" height="36" rx="6" fill="#e3f5ea"/>
               <text class="mono" x="370" y="200">  return "Hello";</text>
               <text data-anim="plus" class="green strong" x="610" y="200">+</text>
               <text class="mono muted" x="370" y="248">}</text>
@@ -525,32 +525,32 @@
           <div class="stage-canvas">
             <svg viewBox="0 0 680 360" role="img" aria-labelledby="merge-vis">
               <title id="merge-vis">A feature branch curves back into main as a merge commit with two parents.</title>
-              <path d="M80 230 H320" fill="none" stroke="#1c1612" stroke-width="2.5"/>
-              <path d="M190 230 C210 230 230 110 320 110 H450" fill="none" stroke="#1e4e96" stroke-width="2.5"/>
-              <path data-anim="mergeLine" d="M320 230 H560 M450 110 C510 110 530 180 560 230" fill="none" stroke="#d4531b" stroke-width="2.5"/>
+              <path d="M80 230 H320" fill="none" stroke="#0b1324" stroke-width="2.5"/>
+              <path d="M190 230 C210 230 230 110 320 110 H450" fill="none" stroke="#1a4f9c" stroke-width="2.5"/>
+              <path data-anim="mergeLine" d="M320 230 H560 M450 110 C510 110 530 180 560 230" fill="none" stroke="#0d7a6f" stroke-width="2.5"/>
               <g>
-                <circle cx="80" cy="230" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="80" cy="230" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="80" y="230" text-anchor="middle" dominant-baseline="central" class="strong">A</text>
               </g>
               <g>
-                <circle cx="190" cy="230" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="190" cy="230" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="190" y="230" text-anchor="middle" dominant-baseline="central" class="strong">B</text>
               </g>
               <g>
-                <circle cx="320" cy="230" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="320" cy="230" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="320" y="230" text-anchor="middle" dominant-baseline="central" class="strong">C</text>
               </g>
               <g>
-                <circle cx="320" cy="110" r="16" fill="#e7eef8" stroke="#1e4e96" stroke-width="2.5"/>
+                <circle cx="320" cy="110" r="16" fill="#e3ecf8" stroke="#1a4f9c" stroke-width="2.5"/>
                 <text x="320" y="110" text-anchor="middle" dominant-baseline="central" class="strong blue">D</text>
               </g>
               <g>
-                <circle cx="450" cy="110" r="16" fill="#e7eef8" stroke="#1e4e96" stroke-width="2.5"/>
+                <circle cx="450" cy="110" r="16" fill="#e3ecf8" stroke="#1a4f9c" stroke-width="2.5"/>
                 <text x="450" y="110" text-anchor="middle" dominant-baseline="central" class="strong blue">E</text>
               </g>
               <g data-anim="mergeCommit">
-                <circle cx="560" cy="230" r="20" fill="#fff4ec" stroke="#d4531b" stroke-width="2.5"/>
-                <circle cx="560" cy="230" r="13" fill="none" stroke="#d4531b" stroke-width="1.5"/>
+                <circle cx="560" cy="230" r="20" fill="#e5f5f2" stroke="#0d7a6f" stroke-width="2.5"/>
+                <circle cx="560" cy="230" r="13" fill="none" stroke="#0d7a6f" stroke-width="1.5"/>
                 <text x="560" y="230" text-anchor="middle" dominant-baseline="central" class="strong orange">M</text>
               </g>
               <text class="t-sm strong" x="48" y="286">main</text>
@@ -595,26 +595,26 @@
             <svg viewBox="0 0 680 360" role="img" aria-labelledby="rebase-vis">
               <title id="rebase-vis">Commits C and D lift off a side branch and replay after the newest commit on main.</title>
               <text class="t-sm strong" x="36" y="268">main</text>
-              <path d="M70 220 H200" fill="none" stroke="#1c1612" stroke-width="2.5"/>
-              <path data-anim="extraLine" d="M200 220 H330" fill="none" stroke="#1c1612" stroke-width="2.5"/>
-              <path data-anim="newLine" d="M330 220 H590" fill="none" stroke="#d4531b" stroke-width="2.5"/>
-              <path data-anim="oldBranch" d="M200 220 C230 220 240 80 310 80 H430" fill="none" stroke="#1e4e96" stroke-width="2.5"/>
+              <path d="M70 220 H200" fill="none" stroke="#0b1324" stroke-width="2.5"/>
+              <path data-anim="extraLine" d="M200 220 H330" fill="none" stroke="#0b1324" stroke-width="2.5"/>
+              <path data-anim="newLine" d="M330 220 H590" fill="none" stroke="#0d7a6f" stroke-width="2.5"/>
+              <path data-anim="oldBranch" d="M200 220 C230 220 240 80 310 80 H430" fill="none" stroke="#1a4f9c" stroke-width="2.5"/>
               <g>
-                <circle cx="70" cy="220" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="70" cy="220" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="70" y="220" text-anchor="middle" dominant-baseline="central" class="strong">A</text>
               </g>
               <g>
-                <circle cx="200" cy="220" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="200" cy="220" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="200" y="220" text-anchor="middle" dominant-baseline="central" class="strong">B</text>
               </g>
               <g data-anim="extra">
-                <circle cx="330" cy="220" r="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <circle cx="330" cy="220" r="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text x="330" y="220" text-anchor="middle" dominant-baseline="central" class="strong">E</text>
               </g>
               <g data-anim="feature">
-                <circle data-anim="featureDot" cx="310" cy="80" r="16" fill="#e7eef8" stroke="#1e4e96" stroke-width="2.5"/>
+                <circle data-anim="featureDot" cx="310" cy="80" r="16" fill="#e3ecf8" stroke="#1a4f9c" stroke-width="2.5"/>
                 <text data-anim="labelC" x="310" y="80" text-anchor="middle" dominant-baseline="central" class="strong">C</text>
-                <circle data-anim="featureDot" cx="430" cy="80" r="16" fill="#e7eef8" stroke="#1e4e96" stroke-width="2.5"/>
+                <circle data-anim="featureDot" cx="430" cy="80" r="16" fill="#e3ecf8" stroke="#1a4f9c" stroke-width="2.5"/>
                 <text data-anim="labelD" x="430" y="80" text-anchor="middle" dominant-baseline="central" class="strong">D</text>
               </g>
             </svg>
@@ -656,28 +656,28 @@
             <svg viewBox="0 0 680 380" role="img" aria-labelledby="conflict-vis">
               <title id="conflict-vis">Two edits of the same line collide, then one resolution is chosen and the markers disappear.</title>
               <g data-anim="yours">
-                <rect x="28" y="120" width="230" height="110" rx="14" fill="#fffdf9" stroke="#1e4e96" stroke-width="2.5"/>
+                <rect x="28" y="120" width="230" height="110" rx="14" fill="#f8fbfd" stroke="#1a4f9c" stroke-width="2.5"/>
                 <text class="t-xs strong blue" x="46" y="148">YOURS</text>
                 <text class="mono" x="46" y="186">color: blue;</text>
               </g>
               <g data-anim="theirs">
-                <rect x="422" y="120" width="230" height="110" rx="14" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <rect x="422" y="120" width="230" height="110" rx="14" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text class="t-xs strong" x="440" y="148">MAIN</text>
                 <text class="mono" x="440" y="186">color: red;</text>
               </g>
               <g data-anim="sheet">
-                <rect x="176" y="48" width="328" height="250" rx="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+                <rect x="176" y="48" width="328" height="250" rx="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
                 <text class="t-xs strong muted" x="196" y="78">styles.css</text>
                 <text data-anim="marker" class="mono red t-sm" x="196" y="112">&lt;&lt;&lt;&lt;&lt;&lt;&lt; yours</text>
-                <rect data-anim="pick" x="188" y="126" width="304" height="28" rx="4" fill="#e5f6ec"/>
+                <rect data-anim="pick" x="188" y="126" width="304" height="28" rx="4" fill="#e3f5ea"/>
                 <text class="mono" x="196" y="146">color: blue;</text>
                 <text data-anim="marker" class="mono muted t-sm" x="196" y="178">=======</text>
                 <text data-anim="loser" class="mono" x="196" y="206">color: red;</text>
                 <text data-anim="marker" class="mono red t-sm" x="196" y="240">&gt;&gt;&gt;&gt;&gt;&gt;&gt; main</text>
               </g>
               <g data-anim="check">
-                <circle cx="548" cy="78" r="18" fill="#17693f"/>
-                <path d="M539 78 l6 6 12 -14" fill="none" stroke="#fffdf9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="548" cy="78" r="18" fill="#157a48"/>
+                <path d="M539 78 l6 6 12 -14" fill="none" stroke="#f8fbfd" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               </g>
             </svg>
           </div>
@@ -717,34 +717,34 @@
           <div class="stage-canvas">
             <svg viewBox="0 0 680 400" role="img" aria-labelledby="pr-vis">
               <title id="pr-vis">A feature branch is reviewed, approved, and then merged into main.</title>
-              <rect x="36" y="36" width="180" height="54" rx="27" fill="#e7eef8" stroke="#1e4e96" stroke-width="2"/>
+              <rect x="36" y="36" width="180" height="54" rx="27" fill="#e3ecf8" stroke="#1a4f9c" stroke-width="2"/>
               <text class="strong blue" x="126" y="68" text-anchor="middle">feature/login</text>
-              <rect x="464" y="36" width="160" height="54" rx="27" fill="#fffdf9" stroke="#1c1612" stroke-width="2"/>
+              <rect x="464" y="36" width="160" height="54" rx="27" fill="#f8fbfd" stroke="#0b1324" stroke-width="2"/>
               <text class="strong" x="544" y="68" text-anchor="middle">main</text>
-              <path data-anim="prLine" d="M216 63 H464" fill="none" stroke="#d4531b" stroke-width="2.5" stroke-linecap="round"/>
+              <path data-anim="prLine" d="M216 63 H464" fill="none" stroke="#0d7a6f" stroke-width="2.5" stroke-linecap="round"/>
               <g data-anim="review">
-                <rect x="120" y="120" width="440" height="168" rx="16" fill="#fffdf9" stroke="#1c1612" stroke-width="2"/>
-                <circle cx="156" cy="162" r="16" fill="#1c1612"/>
+                <rect x="120" y="120" width="440" height="168" rx="16" fill="#f8fbfd" stroke="#0b1324" stroke-width="2"/>
+                <circle cx="156" cy="162" r="16" fill="#0b1324"/>
                 <text class="cream strong" x="156" y="162" text-anchor="middle" dominant-baseline="central">A</text>
                 <text class="strong" x="184" y="158">Alex reviewed this</text>
                 <text class="t-sm muted" x="184" y="180">just now</text>
               </g>
               <g data-anim="comment">
-                <rect x="184" y="196" width="340" height="36" rx="8" fill="#f4efe6"/>
+                <rect x="184" y="196" width="340" height="36" rx="8" fill="#e8eef5"/>
                 <text class="t-sm" x="198" y="219">Can we name this signIn instead?</text>
               </g>
               <g data-anim="approve">
                 <text class="green strong t-sm" x="184" y="262">Approved</text>
               </g>
               <g>
-                <rect x="210" y="312" width="260" height="48" rx="10" fill="#1c1612"/>
-                <rect data-anim="fill" x="210" y="312" width="260" height="48" rx="10" fill="#17693f"/>
+                <rect x="210" y="312" width="260" height="48" rx="10" fill="#0b1324"/>
+                <rect data-anim="fill" x="210" y="312" width="260" height="48" rx="10" fill="#157a48"/>
                 <text data-anim="mergeLabel" class="cream strong" x="340" y="341" text-anchor="middle">Merge pull request</text>
                 <text data-anim="mergedLabel" class="cream strong" x="340" y="341" text-anchor="middle">Merged</text>
               </g>
               <g data-anim="badge">
-                <circle cx="500" cy="336" r="16" fill="#17693f"/>
-                <path d="M492 336 l5 5 11 -12" fill="none" stroke="#fffdf9" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="500" cy="336" r="16" fill="#157a48"/>
+                <path d="M492 336 l5 5 11 -12" fill="none" stroke="#f8fbfd" stroke-width="2.5" stroke-linecap="round"/>
               </g>
             </svg>
           </div>
@@ -784,24 +784,24 @@
           <div class="stage-canvas">
             <svg viewBox="0 0 680 380" role="img" aria-labelledby="issue-vis">
               <title id="issue-vis">An open bug ticket is linked to a pull request and then closed.</title>
-              <rect x="70" y="36" width="540" height="300" rx="18" fill="#fffdf9" stroke="#1c1612" stroke-width="2.5"/>
+              <rect x="70" y="36" width="540" height="300" rx="18" fill="#f8fbfd" stroke="#0b1324" stroke-width="2.5"/>
               <g data-anim="openIcon">
-                <circle cx="112" cy="78" r="12" fill="none" stroke="#17693f" stroke-width="2.5"/>
-                <circle cx="112" cy="78" r="4" fill="#17693f"/>
+                <circle cx="112" cy="78" r="12" fill="none" stroke="#157a48" stroke-width="2.5"/>
+                <circle cx="112" cy="78" r="4" fill="#157a48"/>
               </g>
               <g data-anim="closedIcon">
-                <circle cx="112" cy="78" r="12" fill="#6d28d9"/>
-                <path d="M106 78 l4 4 8 -9" fill="none" stroke="#fffdf9" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="112" cy="78" r="12" fill="#5b4db8"/>
+                <path d="M106 78 l4 4 8 -9" fill="none" stroke="#f8fbfd" stroke-width="2" stroke-linecap="round"/>
               </g>
               <text class="strong t-lg" x="136" y="84">Login button does nothing</text>
               <text data-anim="openText" class="green strong t-sm" x="520" y="82">Open</text>
               <text data-anim="closedText" class="purple strong t-sm" x="508" y="82">Closed</text>
-              <rect x="136" y="104" width="52" height="22" rx="11" fill="#fde8e6"/>
+              <rect x="136" y="104" width="52" height="22" rx="11" fill="#fce8e6"/>
               <text class="red t-xs strong" x="148" y="119">bug</text>
               <text class="muted" x="110" y="168">Clicking Sign in on Safari leaves the form in place.</text>
               <text class="muted" x="110" y="196">Expected: the dashboard. Actual: no request is sent.</text>
               <g data-anim="prRow">
-                <rect x="110" y="236" width="460" height="64" rx="12" fill="#f4efe6"/>
+                <rect x="110" y="236" width="460" height="64" rx="12" fill="#e8eef5"/>
                 <text class="t-xs strong muted" x="128" y="262">LINKED PULL REQUEST</text>
                 <text class="strong" x="128" y="286">#58  Fixes #42</text>
               </g>
@@ -893,6 +893,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=20261129" defer></script>
 </body>
 </html>

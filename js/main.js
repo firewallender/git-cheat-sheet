@@ -234,7 +234,7 @@
     tl.to(oldBranch, { opacity: 0, duration: 0.3 }, "<");
     tl.to(feature, { x: 130, y: 140, duration: 0.85, ease: "power2.inOut" });
     tl.to(newLine, { strokeDashoffset: 0, duration: 0.45, ease: "power1.inOut" }, "-=0.25");
-    tl.to(dots, { stroke: "#d4531b", fill: "#fff4ec", duration: 0.3 });
+    tl.to(dots, { stroke: "#0d7a6f", fill: "#e5f5f2", duration: 0.3 });
     tl.call(function () {
       labelC.textContent = "C′";
       labelD.textContent = "D′";

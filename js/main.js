@@ -32,33 +32,215 @@
   function timeline() {
     return gsap.timeline({
       paused: true,
-      repeat: motionOK ? -1 : 0,
-      repeatDelay: 1.35,
       defaults: { ease: "power2.out", duration: 0.55 }
     });
   }
 
+  function stepLabels(tl) {
+    return Object.keys(tl.labels)
+      .filter(function (name) {
+        return name.indexOf("step-") === 0;
+      })
+      .sort(function (a, b) {
+        return tl.labels[a] - tl.labels[b];
+      });
+  }
+
+  function labelAfter(tl, time) {
+    var names = Object.keys(tl.labels).sort(function (a, b) {
+      return tl.labels[a] - tl.labels[b];
+    });
+    for (var i = 0; i < names.length; i++) {
+      if (tl.labels[names[i]] > time + 0.001) return names[i];
+    }
+    return null;
+  }
+
+  function currentStepIndex(tl) {
+    var steps = stepLabels(tl);
+    if (!steps.length) return 0;
+    if (tl.progress() >= 1) return steps.length - 1;
+    var time = tl.time();
+    var completed = 0;
+    for (var i = 0; i < steps.length; i++) {
+      if (tl.labels[steps[i]] <= time + 0.001) completed = i + 1;
+    }
+    return Math.min(completed, steps.length - 1);
+  }
+
   function mount(section, build) {
     var tl = build(section);
-    var button = section.querySelector("[data-replay]");
-    if (button) {
-      button.addEventListener("click", function () {
-        tl.restart();
-      });
+    var pauseBtn = section.querySelector("[data-pause]");
+    var nextBtn = section.querySelector("[data-next]");
+    var dotsEl = section.querySelector("[data-dots]");
+    var activeTween = null;
+    var dotsReady = false;
+    var autoPlaying = false;
+
+    function killTween() {
+      if (activeTween && activeTween.kill) activeTween.kill();
+      activeTween = null;
+      autoPlaying = false;
     }
+
+    function ensureDots() {
+      if (!dotsEl || dotsReady) return;
+      var total = Math.max(stepLabels(tl).length, 1);
+      dotsEl.innerHTML = "";
+      for (var i = 0; i < total; i++) {
+        dotsEl.appendChild(document.createElement("i"));
+      }
+      dotsReady = true;
+    }
+
+    function isPlaying() {
+      return !!(activeTween || tl.isActive());
+    }
+
+    function isComplete() {
+      return tl.progress() >= 1 && !isPlaying();
+    }
+
+    var playIcon =
+      '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 5.14v13.72L19 12 8 5.14z"/></svg>';
+    var pauseIcon =
+      '<svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+
+    function updateUI() {
+      ensureDots();
+      var active = currentStepIndex(tl);
+      var complete = isComplete();
+      if (dotsEl) {
+        var dots = dotsEl.querySelectorAll("i");
+        for (var i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle("is-active", i === active);
+        }
+      }
+      if (pauseBtn) {
+        pauseBtn.hidden = complete;
+        pauseBtn.innerHTML = autoPlaying ? pauseIcon : playIcon;
+        pauseBtn.setAttribute("aria-label", autoPlaying ? "Pause" : "Play");
+        pauseBtn.setAttribute("aria-pressed", autoPlaying ? "true" : "false");
+        pauseBtn.disabled = !motionOK;
+      }
+      if (nextBtn) {
+        nextBtn.hidden = autoPlaying;
+        nextBtn.textContent = complete ? "Restart" : "Next";
+        nextBtn.disabled = !motionOK;
+      }
+    }
+
+    function restart() {
+      killTween();
+      tl.pause(0);
+      updateUI();
+    }
+
+    function animateRange(start, end, speed, isAuto) {
+      killTween();
+      if (!motionOK) {
+        tl.pause(end);
+        updateUI();
+        return;
+      }
+      if (end <= start + 0.0001) {
+        tl.pause(end);
+        activeTween = null;
+        autoPlaying = false;
+        updateUI();
+        return;
+      }
+      activeTween = tl.tweenFromTo(start, end, {
+        onUpdate: updateUI,
+        onComplete: function () {
+          tl.pause(end);
+          activeTween = null;
+          autoPlaying = false;
+          updateUI();
+        }
+      });
+      if (speed && speed !== 1) activeTween.timeScale(speed);
+      autoPlaying = !!isAuto;
+      updateUI();
+    }
+
+    function playThrough() {
+      if (!motionOK) return;
+      var start = tl.progress() >= 1 ? 0 : tl.time();
+      // Play runs at 3× slower than the authored timeline.
+      animateRange(start, tl.duration(), 1 / 3, true);
+    }
+
+    function goToLabel(labelName) {
+      var end = tl.labels[labelName];
+      if (end == null) end = tl.duration();
+      var start = tl.time();
+      if (tl.progress() >= 1 || start >= end) start = 0;
+      animateRange(start, end, 1);
+    }
+
+    function stepForward() {
+      if (!motionOK) {
+        tl.progress(1);
+        updateUI();
+        return;
+      }
+
+      if (isComplete()) {
+        restart();
+        return;
+      }
+
+      killTween();
+      tl.pause();
+
+      var next = labelAfter(tl, tl.time());
+      if (!next) {
+        animateRange(tl.time(), tl.duration());
+        return;
+      }
+
+      goToLabel(next);
+    }
+
+    function togglePause() {
+      if (!motionOK) return;
+      if (autoPlaying) {
+        killTween();
+        tl.pause();
+        updateUI();
+        return;
+      }
+      playThrough();
+    }
+
+    if (pauseBtn) pauseBtn.addEventListener("click", togglePause);
+    if (nextBtn) nextBtn.addEventListener("click", stepForward);
+
     if (!motionOK) {
       tl.progress(1);
+      updateUI();
       return;
     }
+
     ScrollTrigger.create({
       trigger: section,
       start: "top 82%",
       end: "bottom 18%",
-      onToggle: function (self) {
-        if (self.isActive) tl.play();
-        else tl.pause();
+      onLeave: function () {
+        killTween();
+        tl.pause();
+        updateUI();
+      },
+      onLeaveBack: function () {
+        killTween();
+        tl.pause();
+        updateUI();
       }
     });
+
+    tl.pause(0);
+    updateUI();
   }
 
   function buildHero(section) {
@@ -90,11 +272,16 @@
     var tl = timeline();
     tl.call(say(section, "A project folder starts out as ordinary files."));
     tl.to(files, { opacity: 1, y: 0, stagger: 0.14, duration: 0.4 });
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "git init stamps a .git directory onto that folder. That is the history."));
     tl.to(badge, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" });
+    tl.addLabel("step-2");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "A remote named origin is the hosted copy, on GitHub or somewhere like it."));
     tl.to(link, { strokeDashoffset: 0, duration: 0.55, ease: "power1.inOut" });
     tl.to(remote, { opacity: 1, y: 0, duration: 0.45 }, "-=0.15");
+    tl.addLabel("step-3");
     return tl;
   }
 
@@ -105,9 +292,14 @@
     var tl = timeline();
     tl.call(say(section, "The hosted repository already has the full project history."));
     tl.to(arrow, { strokeDashoffset: 0, duration: 0.45, ease: "power1.inOut" });
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "git clone copies the files and the history onto your machine."));
     tl.to(copies, { x: 368, duration: 0.9, stagger: 0.12, ease: "power2.inOut" });
+    tl.addLabel("step-2");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "origin now points back at the URL you cloned."));
+    tl.addLabel("step-3");
     return tl;
   }
 
@@ -126,10 +318,13 @@
     tl.call(say(section, "main is a pointer moving along a line of commits."));
     tl.to(mainLine, { strokeDashoffset: 0, duration: 0.6, ease: "power1.inOut" });
     tl.to(later, { scale: 1, opacity: 1, stagger: 0.15, ease: "back.out(1.7)" }, "-=0.15");
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "A branch splits off. New commits land there, and main stays put."));
     tl.to(branchLine, { strokeDashoffset: 0, duration: 0.7, ease: "power1.inOut" });
     tl.to(feature, { scale: 1, opacity: 1, stagger: 0.16, ease: "back.out(1.7)" }, "-=0.2");
     tl.to(label, { opacity: 1, y: 0 }, "-=0.3");
+    tl.addLabel("step-2");
     return tl;
   }
 
@@ -147,11 +342,16 @@
     tl.call(say(section, "You change a line in the working tree."));
     tl.to(oldLine, { opacity: 0, duration: 0.3 });
     tl.to(newLine, { opacity: 1, duration: 0.3 }, "<");
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "git add stages that hunk. Only staged work is committed."));
     tl.to(staged, { opacity: 1, scale: 1, ease: "back.out(1.6)" });
+    tl.addLabel("step-2");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "The commit seals a snapshot and a message. It is still local."));
     tl.to(seal, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.8)" });
     tl.to(message, { opacity: 1, y: 0 }, "-=0.15");
+    tl.addLabel("step-3");
     return tl;
   }
 
@@ -168,12 +368,17 @@
     tl.call(say(section, "Your machine has a commit the remote has never seen."));
     tl.to(packet, { x: 352, duration: 0.95, ease: "power2.inOut" });
     tl.to(slotLabel, { opacity: 0, duration: 0.25 }, "-=0.25");
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "Push uploaded it. Then a teammate pushed something you do not have."));
     tl.to(teammate, { opacity: 1, scale: 1, ease: "back.out(1.7)" });
     tl.to(waitLabel, { opacity: 0, duration: 0.25 }, "<");
+    tl.addLabel("step-2");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "Pull downloads their commit and joins it into your branch."));
     tl.to(pulled, { opacity: 1, duration: 0.2 });
     tl.to(pulled, { x: -352, duration: 0.9, ease: "power2.inOut" }, "-=0.05");
+    tl.addLabel("step-3");
     return tl;
   }
 
@@ -187,9 +392,12 @@
     tl.call(say(section, "Two versions of the same function sit side by side."));
     tl.to(removed, { opacity: 1, duration: 0.35 });
     tl.to(minus, { opacity: 1, scale: 1, ease: "back.out(2)" }, "<");
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "Red left the file. Green arrived. That pair of lines is the diff."));
     tl.to(added, { opacity: 1, duration: 0.35 });
     tl.to(plus, { opacity: 1, ease: "back.out(2)" }, "<");
+    tl.addLabel("step-2");
     return tl;
   }
 
@@ -203,9 +411,12 @@
     var tl = timeline();
     tl.call(say(section, "feature and main both moved, so the histories have split."));
     tl.to(path, { strokeDashoffset: 0, duration: 0.75, ease: "power1.inOut" });
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "Merge ties them together with a commit that has two parents."));
     tl.to(commit, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, "-=0.15");
     tl.to(label, { opacity: 1, y: 0 }, "-=0.2");
+    tl.addLabel("step-2");
     return tl;
   }
 
@@ -229,6 +440,8 @@
     tl.call(say(section, "Your branch split off before main gained a new commit."));
     tl.to(extraLine, { strokeDashoffset: 0, duration: 0.4, ease: "power1.inOut" });
     tl.to(extra, { scale: 1, opacity: 1, ease: "back.out(1.7)" }, "-=0.1");
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "Rebase lifts C and D and replays them on top of the latest main."));
     tl.to(feature, { y: -28, duration: 0.28, ease: "power2.out" });
     tl.to(oldBranch, { opacity: 0, duration: 0.3 }, "<");
@@ -239,7 +452,10 @@
       labelC.textContent = "C′";
       labelD.textContent = "D′";
     });
+    tl.addLabel("step-2");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "Same changes, new hashes. The history now reads as a straight line."));
+    tl.addLabel("step-3");
     return tl;
   }
 
@@ -259,13 +475,18 @@
     tl.to(yours, { x: 78, duration: 0.55, ease: "power2.inOut" });
     tl.to(theirs, { x: -78, duration: 0.55, ease: "power2.inOut" }, "<");
     tl.to([yours, theirs], { opacity: 0, duration: 0.25 });
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "Git stops and writes conflict markers. They are not code."));
     tl.to(sheet, { opacity: 1, y: 0, duration: 0.35 });
+    tl.addLabel("step-2");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "You choose what remains, delete the markers, and stage the file."));
     tl.to(pick, { opacity: 1, duration: 0.3 });
     tl.to(loser, { opacity: 0.18, duration: 0.3 }, "<");
     tl.to(markers, { opacity: 0, duration: 0.3 });
     tl.to(check, { opacity: 1, scale: 1, ease: "back.out(1.8)" });
+    tl.addLabel("step-3");
     return tl;
   }
 
@@ -289,14 +510,19 @@
     tl.call(say(section, "A pull request asks: please review this branch against main."));
     tl.to(line, { strokeDashoffset: 0, duration: 0.55, ease: "power1.inOut" });
     tl.to(review, { opacity: 1, y: 0, duration: 0.4 });
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "Reviewers comment on the diff. Checks can run beside the conversation."));
     tl.to(comment, { opacity: 1, y: 0 });
     tl.to(approve, { opacity: 1 });
+    tl.addLabel("step-2");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "Opening the request does not merge it. Someone still merges the branch."));
     tl.to(fill, { scaleX: 1, opacity: 1, duration: 0.45, ease: "power1.inOut" });
     tl.to(mergeLabel, { opacity: 0, duration: 0.2 });
     tl.to(mergedLabel, { opacity: 1, duration: 0.2 }, "<");
     tl.to(badge, { opacity: 1, scale: 1, ease: "back.out(1.7)" });
+    tl.addLabel("step-3");
     return tl;
   }
 
@@ -312,11 +538,14 @@
     var tl = timeline();
     tl.call(say(section, "An issue is a ticket: a bug, a feature, or a task. Git itself does not store it."));
     tl.to(row, { opacity: 1, y: 0, duration: 0.4 });
+    tl.addLabel("step-1");
+    tl.to({}, { duration: 0.01 });
     tl.call(say(section, "A pull request can name the issue. Fixes #42 closes it when the request merges."));
     tl.to(openIcon, { opacity: 0, duration: 0.25 });
     tl.to(closedIcon, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.7)" }, "<");
     tl.to(openText, { opacity: 0, duration: 0.2 }, "<");
     tl.to(closedText, { opacity: 1, duration: 0.2 }, "<");
+    tl.addLabel("step-2");
     return tl;
   }
 
@@ -325,7 +554,7 @@
     var heroTl = buildHero(hero);
     if (!motionOK) heroTl.progress(1);
     else {
-      heroTl.play();
+      heroTl.repeat(-1).repeatDelay(1.2).play();
       ScrollTrigger.create({
         trigger: hero,
         start: "top 90%",

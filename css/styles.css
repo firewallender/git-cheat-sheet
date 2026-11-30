@@ -338,19 +338,37 @@ code {
   height: 8px;
   border-radius: 50%;
   background: #3d4a5e;
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.dots i:first-child {
+.dots i.is-active {
   background: #2bb8a6;
+  transform: scale(1.15);
 }
 
 .stage-cmd {
   font-family: var(--mono);
   font-size: 0.8rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.replay {
+.stage-controls {
   margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.stage-bar > [data-pause] {
+  flex-shrink: 0;
+}
+
+.stage-btn {
   border: 1px solid rgba(238, 247, 245, 0.35);
   background: transparent;
   color: var(--cream);
@@ -360,8 +378,42 @@ code {
   cursor: pointer;
 }
 
-.replay:hover {
+.stage-btn-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.stage-btn-icon svg {
+  display: block;
+  width: 11px;
+  height: 11px;
+}
+
+.stage-btn:hover:not(:disabled) {
   background: rgba(238, 247, 245, 0.1);
+}
+
+.stage-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.stage-btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #eef7f5;
+}
+
+.stage-btn-accent:hover:not(:disabled) {
+  background: #109486;
+}
+
+.stage-btn[aria-pressed="true"] {
+  background: rgba(238, 247, 245, 0.14);
 }
 
 .stage-canvas {
@@ -523,7 +575,7 @@ html.is-booting [data-anim] {
 
 @media print {
   .toc,
-  .replay,
+  .stage-controls,
   .skip {
     display: none;
   }
